@@ -63,10 +63,10 @@ a{color:var(--orange)}
 .pv{border:0;background:none;padding:0;cursor:zoom-in;font:inherit;text-align:center;color:var(--muted)}
 .pv img{border-radius:6px;box-shadow:0 10px 28px rgba(0,0,0,.14);margin-bottom:10px;transition:transform .2s}
 .pv:hover img{transform:translateY(-4px)}
-.lightbox{position:fixed;inset:0;z-index:50;background:rgba(10,20,25,.86);display:grid;place-items:center;padding:20px;cursor:zoom-out}
+.lightbox{position:fixed;inset:0;z-index:50;background:rgba(10,20,25,.92);overflow-y:auto;padding:56px 12px 24px;cursor:zoom-out}
 .lightbox[hidden]{display:none}
-.lightbox img{max-height:92vh;width:auto;border-radius:4px}
-.lightbox button{position:absolute;top:14px;right:20px;background:none;border:0;color:#fff;font-size:2.4rem;cursor:pointer}
+.lightbox img{width:min(1000px,100%);height:auto;margin:0 auto;border-radius:4px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.lightbox button{position:fixed;top:8px;right:16px;background:rgba(0,0,0,.4);border:0;border-radius:50%;width:44px;height:44px;line-height:44px;color:#fff;font-size:2rem;cursor:pointer}
 
 .two{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
 .box{background:var(--teal);color:#fff;border-radius:16px;padding:30px}

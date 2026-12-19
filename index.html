@@ -123,10 +123,10 @@
     <h2 class="center">Feuilletez quelques pages</h2>
     <p class="center sub">Des schémas, des tableaux et des exemples concrets à chaque leçon. Cliquez pour agrandir.</p>
     <div class="previews">
-      <button class="pv" data-src="assets/apercus/page-10.jpg"><img src="assets/apercus/page-10.jpg" alt="Page 10 : l'évolution du marketing" loading="lazy"><span>L'évolution du marketing</span></button>
-      <button class="pv" data-src="assets/apercus/page-30.jpg"><img src="assets/apercus/page-30.jpg" alt="Page 30 : les cinq forces de Porter" loading="lazy"><span>Les forces de Porter</span></button>
-      <button class="pv" data-src="assets/apercus/page-154.jpg"><img src="assets/apercus/page-154.jpg" alt="Page 154 : la chaîne technique de la publicité" loading="lazy"><span>La publicité digitale</span></button>
-      <button class="pv" data-src="assets/apercus/page-178.jpg"><img src="assets/apercus/page-178.jpg" alt="Page 178 : les principes de la conversion" loading="lazy"><span>Convertir ses prospects</span></button>
+      <button class="pv" data-src="assets/apercus/hd/page-10.jpg"><img src="assets/apercus/page-10.jpg" alt="Page 10 : l'évolution du marketing" loading="lazy"><span>L'évolution du marketing</span></button>
+      <button class="pv" data-src="assets/apercus/hd/page-30.jpg"><img src="assets/apercus/page-30.jpg" alt="Page 30 : les cinq forces de Porter" loading="lazy"><span>Les forces de Porter</span></button>
+      <button class="pv" data-src="assets/apercus/hd/page-154.jpg"><img src="assets/apercus/page-154.jpg" alt="Page 154 : la chaîne technique de la publicité" loading="lazy"><span>La publicité digitale</span></button>
+      <button class="pv" data-src="assets/apercus/hd/page-178.jpg"><img src="assets/apercus/page-178.jpg" alt="Page 178 : les principes de la conversion" loading="lazy"><span>Convertir ses prospects</span></button>
     </div>
   </div>
 </section>
@@ -262,10 +262,11 @@
   // Agrandir les aperçus
   const lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
   document.querySelectorAll('.pv').forEach(b => b.addEventListener('click', () => {
-    lbImg.src = b.dataset.src; lbImg.alt = b.querySelector('img').alt; lb.hidden = false;
+    lbImg.src = b.dataset.src; lbImg.alt = b.querySelector('img').alt; lb.hidden = false; lb.scrollTop = 0; document.body.style.overflow = 'hidden';
   }));
-  lb.addEventListener('click', () => lb.hidden = true);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.hidden = true; });
+  const closeLb = () => { lb.hidden = true; document.body.style.overflow = ''; };
+  lb.addEventListener('click', closeLb);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
   // Barre d'achat mobile : masquée quand la zone d'achat est visible
   const sticky = document.querySelector('.sticky-cta');
   new IntersectionObserver(([e]) => sticky.classList.toggle('off', e.isIntersecting))
