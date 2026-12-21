@@ -131,3 +131,4 @@ details p{color:#34404c}
 .review img{width:48px;height:48px;border-radius:50%;object-fit:cover}
 .review figcaption span{display:flex;flex-direction:column;font-size:.88rem;color:var(--muted)}
 .review b{color:var(--ink);font-size:.98rem}
+section[id]{scroll-margin-top:70px}
