@@ -29,8 +29,8 @@
 
 <header class="topbar">
   <div class="wrap topbar-in">
-    <a href="#" class="brand">Marketing digital <span>de A à Z</span></a>
-    <a href="#acheter" class="btn btn-sm" data-cta="topbar">Obtenir l'ebook</a>
+    <a data-target="top" role="button" tabindex="0" class="brand">Marketing digital <span>de A à Z</span></a>
+    <a data-target="acheter" role="button" tabindex="0" class="btn btn-sm" data-cta="topbar">Obtenir l'ebook</a>
   </div>
 </header>
 
@@ -48,7 +48,7 @@
         <li>Des exercices pratiques à appliquer à votre propre activité</li>
       </ul>
       <div class="hero-cta">
-        <a href="#acheter" class="btn" data-cta="hero">Je veux l'ebook · <s>8 000</s> 6 000 FCFA</a>
+        <a data-target="acheter" role="button" tabindex="0" class="btn" data-cta="hero">Je veux l'ebook · <s>8 000</s> 6 000 FCFA</a>
         <span class="small">PDF · téléchargement immédiat après paiement</span>
       </div>
     </div>
@@ -240,7 +240,7 @@
 <section class="final">
   <div class="wrap narrow center">
     <h2>Passez de la présence en ligne aux ventes en ligne.</h2>
-    <a href="#acheter" class="btn" data-cta="final">Obtenir l'ebook · <s>8 000</s> 6 000 FCFA</a>
+    <a data-target="acheter" role="button" tabindex="0" class="btn" data-cta="final">Obtenir l'ebook · <s>8 000</s> 6 000 FCFA</a>
   </div>
 </section>
 
@@ -253,12 +253,22 @@
   </div>
 </footer>
 
-<a href="#acheter" class="sticky-cta" data-cta="sticky">Obtenir l'ebook · <s>8 000</s> 6 000 FCFA</a>
+<a data-target="acheter" role="button" tabindex="0" class="sticky-cta" data-cta="sticky">Obtenir l'ebook · <s>8 000</s> 6 000 FCFA</a>
 
 <div class="lightbox" id="lb" hidden><img alt=""><button aria-label="Fermer">×</button></div>
 
 <script>
   document.getElementById('y').textContent = new Date().getFullYear();
+  // Défilement doux vers les sections : aucun # dans l'adresse ni au survol
+  const goTo = id => {
+    const t = id === 'top' ? null : document.getElementById(id);
+    if (t) t.scrollIntoView({behavior: 'smooth', block: 'start'});
+    else window.scrollTo({top: 0, behavior: 'smooth'});
+  };
+  document.querySelectorAll('[data-target]').forEach(el => {
+    el.addEventListener('click', () => goTo(el.dataset.target));
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goTo(el.dataset.target); } });
+  });
   // Agrandir les aperçus
   const lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
   document.querySelectorAll('.pv').forEach(b => b.addEventListener('click', () => {
